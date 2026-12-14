@@ -1,0 +1,56 @@
+using System;
+
+namespace t10_srsp
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+            int n = ReadInt("Введите число N: ");
+
+            for (int number = 2; number <= n; number++)
+            {
+                if (IsPrime(number))
+                {
+                    Console.Write($"{number} ");
+                }
+            }
+
+            Console.WriteLine();
+        }
+
+        static int ReadInt(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (int.TryParse(Console.ReadLine(), out int value))
+                {
+                    return value;
+                }
+
+                Console.WriteLine("Ошибка: введите целое число.");
+            }
+        }
+
+        static bool IsPrime(int number)
+        {
+            if (number < 2)
+            {
+                return false;
+            }
+
+            for (int divisor = 2; divisor * divisor <= number; divisor++)
+            {
+                if (number % divisor == 0)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    }
+}
