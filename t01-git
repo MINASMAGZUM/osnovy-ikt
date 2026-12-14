@@ -1,0 +1,16 @@
+# 1. Хеш коммита, в котором появился метод IsEven
+git log -S "IsEven" --oneline
+
+# 2. Какие строки добавил этот коммит (подставьте <hash> из 1-го шага)
+git show --unified=0 <hash>
+
+# 3. Сколько строк изменилось между первым и последним коммитом
+git log --reverse --oneline
+git diff <h1_hash> <h2_hash> --stat
+
+# 4. Какие коммиты меняли calc/Program.cs
+git log --oneline -- calc/Program.cs
+
+# 5. Вывод для скриншота в форму группы
+git log --oneline
+git status
