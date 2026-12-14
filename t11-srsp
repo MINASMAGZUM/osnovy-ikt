@@ -1,0 +1,33 @@
+using System;
+
+namespace t11_srsp
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+            int number = 2026;
+            int digitSum = 0;
+            int digitCount = 0;
+
+            // Ошибка 1 (в исходном коде строка 8: `digitSum += number / 10;`):
+            // Переменная: digitSum | Значение на остановке (на 1-й итерации при number = 2026): 202 | Ожидаемое значение: 6
+            // Исправление: брать остаток от деления на 10 (`number % 10`).
+
+            // Ошибка 2 (в исходном коде строка 7: `while (number > 0)`):
+            // Переменная: digitCount | Значение на остановке (при исходном number = 0): 0 | Ожидаемое значение: 1
+            // Исправление: использовать цикл do-while, чтобы число 0 обработалось хотя бы один раз.
+
+            do
+            {
+                digitSum += number % 10;
+                digitCount++;
+                number /= 10;
+            } while (number > 0);
+
+            Console.WriteLine($"Цифр: {digitCount}, сумма цифр: {digitSum}");
+        }
+    }
+}
